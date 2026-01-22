@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Algorithms</h1>
+  <p class="muted">Dummy strategy list. Later you can connect real logic and live signals.</p>
+
+  <div class="grid">
+    {% for a in algos %}
+      <div class="card">
+        <div class="card-head">
+          <h2>{{ a.name }}</h2>
+          <span class="tag">{{ a.status }}</span>
+        </div>
+        <p>{{ a.desc }}</p>
+        <button class="btn" disabled>Run (Dummy)</button>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

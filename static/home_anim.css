@@ -1,0 +1,123 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.hero-text {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.bullets { margin-top: 10px; }
+.bullets li { margin: 6px 0; }
+
+.hero-anim {
+  position: relative;
+  min-height: 320px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top, rgba(43,108,255,0.25), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+/* Orbiting dots */
+.orbit {
+  position: absolute;
+  inset: 18px 18px auto auto;
+  width: 170px;
+  height: 170px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255,255,255,0.22);
+  display: grid;
+  place-items: center;
+}
+
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  position: absolute;
+  animation: spin 5s linear infinite;
+}
+.dot-a { background: #2b6cff; transform: translate(70px, 0); }
+.dot-b { background: #6bffb3; transform: translate(-70px, 0); animation-duration: 7s; }
+.dot-c { background: #ff6b6b; transform: translate(0, 70px); animation-duration: 6s; }
+
+@keyframes spin {
+  from { transform: rotate(0deg) translate(70px) rotate(0deg); }
+  to   { transform: rotate(360deg) translate(70px) rotate(-360deg); }
+}
+
+/* Moving bars (like MAs) */
+.moving-bars {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  height: 120px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  height: 8px;
+  border-radius: 999px;
+  opacity: 0.9;
+  animation: slide 4.2s ease-in-out infinite;
+}
+.bar1 { top: 26px; background: rgba(107,255,179,0.9); animation-duration: 4.6s; }
+.bar2 { top: 56px; background: rgba(43,108,255,0.9); animation-duration: 5.2s; }
+.bar3 { top: 86px; background: rgba(255,107,107,0.9); animation-duration: 4.9s; }
+
+@keyframes slide {
+  0% { transform: translateX(-20%); }
+  50% { transform: translateX(20%); }
+  100% { transform: translateX(-20%); }
+}
+
+/* Small ticker card */
+.ticker-card {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 220px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 21, 38, 0.55);
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(10px);
+}
+
+.ticker-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  opacity: 0.95;
+}
+
+.ticker-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.pill.up { background: rgba(107,255,179,0.12); }
+.pill.down { background: rgba(255,107,107,0.12); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+}

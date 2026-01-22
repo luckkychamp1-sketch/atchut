@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Daily PnL Calendar</h1>
+  <p class="muted">Dummy calendar. Click any date to see PnL (demo).</p>
+
+  <div class="calendar-controls">
+    <button class="btn ghost" id="prevBtn" type="button">◀ Prev</button>
+    <div class="month-title" id="monthTitle"></div>
+    <button class="btn ghost" id="nextBtn" type="button">Next ▶</button>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="card pnl-detail" id="pnlDetail">
+    <h2 id="detailDate">Select a date</h2>
+    <p id="detailPnl" class="muted">PnL will show here.</p>
+  </div>
+
+  <script>
+    // Always provide a fallback to avoid Jinja undefined errors
+    window.DUMMY_PNL = {{ (dummy_pnl or {}) | tojson }};
+  </script>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='calendar.js') }}"></script>
+{% endblock %}

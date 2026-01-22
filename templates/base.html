@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title if title else "TRADE WITH TARAL" }}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a class="brand" href="{{ url_for('home') }}">TRADE WITH TARAL</a>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('home') }}" class="{{ 'active' if request.path=='/' else '' }}">Home</a>
+      <a href="{{ url_for('algorithms') }}" class="{{ 'active' if request.path.startswith('/algorithms') else '' }}">Algorithms</a>
+      <a href="{{ url_for('credentials') }}" class="{{ 'active' if request.path.startswith('/credentials') else '' }}">Credentials</a>
+      <a href="{{ url_for('pnl') }}" class="{{ 'active' if request.path.startswith('/pnl') else '' }}">Daily PnL</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

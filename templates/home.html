@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home_anim.css') }}">
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Algo Trading with Moving Averages</h1>
+      <p>
+        This is a dummy introduction page. Later you can add your real content:
+        strategy logic, risk management, broker integration, and automation.
+      </p>
+      <ul class="bullets">
+        <li>Signals: Trend + Momentum</li>
+        <li>Risk: SL/Target + Position sizing</li>
+        <li>Execution: Zerodha (Kite) APIs</li>
+      </ul>
+    </div>
+
+    <div class="hero-anim">
+      <div class="orbit">
+        <div class="dot dot-a"></div>
+        <div class="dot dot-b"></div>
+        <div class="dot dot-c"></div>
+      </div>
+
+      <div class="moving-bars">
+        <div class="bar bar1"></div>
+        <div class="bar bar2"></div>
+        <div class="bar bar3"></div>
+      </div>
+
+      <div class="ticker-card">
+        <div class="ticker-title">LIVE (Dummy)</div>
+        <div class="ticker-row">
+          <span>NIFTY</span><span class="pill up">+0.42%</span>
+        </div>
+        <div class="ticker-row">
+          <span>CRUDEOIL</span><span class="pill down">-0.28%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
